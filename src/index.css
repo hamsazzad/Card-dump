@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+}
+
+:root {
+  --bg: #050505;
+  --terminal-green: #00ff41;
+  --terminal-dim: #003b00;
+  --terminal-text: #d1d1d1;
+  --accent: #008f11;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--terminal-text);
+  font-family: var(--font-mono);
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--terminal-dim);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+.terminal-glow {
+  text-shadow: 0 0 10px rgba(0, 255, 65, 0.5);
+}
+
+.scanline {
+  width: 100%;
+  height: 100px;
+  z-index: 99;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0) 0%, rgba(0, 255, 65, 0.02) 50%, rgba(0, 0, 0, 0) 100%);
+  opacity: 0.1;
+  position: absolute;
+  bottom: 100%;
+  animation: scanline 10s linear infinite;
+}
+
+@keyframes scanline {
+  0% { bottom: 100%; }
+  100% { bottom: -100%; }
+}
+
+.terminal-border {
+  border: 1px solid rgba(0, 255, 65, 0.2);
+}
+
+.btn-terminal {
+  @apply relative overflow-hidden border border-green-500/30 bg-black/40 px-6 py-3 text-green-500 transition-all duration-200 hover:bg-green-500/10 hover:border-green-500 active:scale-95;
+}
+
+.btn-terminal::before {
+  content: "";
+  @apply absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-green-500/10 to-transparent transition-transform duration-500;
+}
+
+.btn-terminal:hover::before {
+  @apply translate-x-full;
+}

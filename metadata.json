@@ -1,0 +1,5 @@
+{
+  "name": "Card Dump Parser Terminal",
+  "description": "A high-performance offline terminal for extracting and organizing card data from messy logs.",
+  "requestFramePermissions": []
+}
